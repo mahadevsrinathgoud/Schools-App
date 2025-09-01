@@ -12,15 +12,6 @@
 
 import mysql from "mysql2/promise";
 
-export const db = await mysql.createConnection({
-  host: "localhost",   // your MySQL host
-  user: "root",        // your MySQL user
-  password: "",        // your MySQL password
-  database: "schooldb" // your database name
-});
-
-
-// Run table creation once
 async function initDB() {
   try {
     await db.query(`
@@ -41,4 +32,16 @@ async function initDB() {
   }
 }
 
-initDB();
+// Use a connection pool to avoid top-level await and improve reliability in Next.js
+export const db = mysql.createPool({
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASS || "",
+  database: process.env.DB_NAME || "schooldb",
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+});
+
+// Ensure the table exists. Fire-and-forget init (no top-level await).
+initDB().catch((e) => console.error(e));

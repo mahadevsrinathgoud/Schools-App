@@ -10,7 +10,7 @@ export default function AddSchool() {
     // Upload image first
     const formData = new FormData();
     formData.append("image", data.image[0]);
-    const uploadRes = await fetch("/api/schools/upload", {
+    const uploadRes = await fetch("/api/upload", {
       method: "POST",
       body: formData,
     });
@@ -20,7 +20,7 @@ export default function AddSchool() {
     const res = await fetch("/api/schools", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, image: `/schoolImages/${filename}` }),
+      body: JSON.stringify({ ...data, image: `/schoolImages/${filename}`, email_id: data.email }),
     });
 
     if (res.ok) {

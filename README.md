@@ -1,97 +1,83 @@
-# Schools Management — Next.js (app dir) — Simple image upload API
+# 🏫 Schools App  
 
-## Short description
-This is a small Next.js app (app directory) that includes a server-side API endpoint to accept image uploads and save them to `public/schoolImages`. Uploaded images are served from `/schoolImages/<filename>`.
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)  
+![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)  
+![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-EC5990?style=for-the-badge&logo=reacthookform&logoColor=white)  
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)  
 
-## Features
-- Next.js app using the `app` directory
-- API endpoint `POST /api/upload` that accepts multipart/form-data with an `image` field and writes files into `public/schoolImages`
-- Simple server-side save using Node `fs` (synchronous write in current implementation)
-- Basic error responses for missing files or save failures
 
-## Prerequisites
-- Node.js 18+ (recommended)
-- npm (or yarn/pnpm)
-- A terminal (PowerShell recommended on Windows)
+A full-stack **Next.js + MySQL** web application to manage and display school information.  
+This project was built as part of a **Web Development Assignment**, focusing on data handling, responsive UI, and modern frontend practices.  
 
-## Quick start (development)
-1. Install dependencies:
-   ```powershell
-   npm install
-   ```
-2. Run the dev server:
-   ```powershell
-   npm run dev
-   ```
-3. Open your browser:
-   - http://localhost:3000 (app)
-   - API endpoint: http://localhost:3000/api/upload
+🔗 **GitHub Repository:** [Schools-App](https://github.com/mahadevsrinathgoud/Schools-App)  
+🔗 **Live Demo:** *(Add your Vercel/Netlify deployment link here)*  
 
-> Important: create upload directory if it doesn't exist
-> Ensure the directory `public/schoolImages` exists and is writable by the process:
-> ```powershell
-> # from project root
-> mkdir -Force .\public\schoolImages
-> ```
+---
 
-## API — Upload image
-- Endpoint: POST /api/upload
-- Content type: multipart/form-data
-- Field: `image` (file)
+## 📌 Features  
 
-### Success response
-- JSON: `{ "filename": "<saved-filename>" }`
-- The file will be accessible at `/schoolImages/<saved-filename>`
+### ➕ Add School  
+- Responsive form (`addSchool.jsx`) built with **React Hook Form**  
+- Input validation (email, required fields, etc.)  
+- Upload and store school images inside the `schoolImages` directory  
+- Save school details in a **MySQL database**  
 
-### Error responses
-- 400 when no file was uploaded
-- 500 on server-side save error
+### 📋 View Schools  
+- Responsive listing page (`showSchools.jsx`) to display schools  
+- Grid layout similar to an **e-commerce product page**  
+- Displays: **School Name, Address, City, and Image**  
+- Works seamlessly on **mobile and desktop**  
 
-### curl example (PowerShell)
-```powershell
-# Replace file path with an actual image path
-curl -X POST http://localhost:3000/api/upload -F "image=@C:\path\to\your\image.jpg"
+---
+
+## 🛠️ Tech Stack  
+
+- **Frontend:** Next.js (React Framework)  
+- **Forms & Validation:** React Hook Form  
+- **Database:** MySQL  
+- **Styling:** CSS / TailwindCSS (based on your setup)  
+- **Hosting:** Vercel / Netlify  
+
+---
+
+## 🧱 Architecture
+
+- **Next.js pages** for routes (`/addSchool`, `/showSchools`)
+- **API Routes** (e.g., `/api/schools`) for server-side DB operations
+- **DB Utility** (`utils/db.js` or `lib/db.js`) for MySQL connection pool
+- **Image Uploads** saved to `public/schoolImages` (path stored in DB)
+
+
+---
+
+
+## 🔐 Environment vairables
+- Create .env.local in the project root:
+```bash
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=yourpassword
+DB_NAME=schools_db
+
+# Optional: if you use a non-default port or connection string
+DB_PORT=3306
+
 ```
 
-### Client example (browser / fetch)
-```javascript
-const fileInput = document.querySelector('input[type="file"]');
-const fd = new FormData();
-fd.append('image', fileInput.files[0]);
+## 🚀 Getting Started  
 
-const res = await fetch('/api/upload', {
-  method: 'POST',
-  body: fd
-});
-const data = await res.json();
-console.log(data); // { filename: '...' }
+### Clone & Install 
+```bash
+git clone https://github.com/mahadevsrinathgoud/Schools-App.git
+cd Schools-App
+npm install
+
+```
+### Run Dev Server
+```bash
+npm run dev
+
 ```
 
-## Notes, security & improvements
-- Currently uses `fs.writeFileSync` and no file-type validation — consider:
-  - Validating MIME type and file size
-  - Using streams or async writes for large files
-  - Adding unique filename logic or storing metadata in a DB
-  - Protecting the route with authentication if needed
-- Consider storing images in cloud storage (S3, Cloudinary) for production
-- Add proper error logging and rate limiting
 
-## Project structure (relevant)
-- `src/app/` — Next.js app pages and layout
-- `src/app/api/upload/route.js` — upload handler (accepts `image` form-data)
-- `public/schoolImages/` — saved uploaded images (create if missing)
 
-## Troubleshooting
-- 500 on upload:
-  - Check server console for the stack trace
-  - Ensure `public/schoolImages` exists and is writable
-  - Verify Node version is supported
-- 400 response:
-  - Confirm the form uses field name `image` and actually contains a file
-
-## License
-- Add your preferred license (MIT recommended) or include license file.
-
-## Completion summary
-- README updated with setup, example requests (curl + client), notes and troubleshooting.
-- If you want, I can also add this commit message and push it to the remote (will do next if you confirm).
